@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+  --primary-color: #222;
+  --secondary-color: #eee;
+  --text-color: hsl(0, 0%, 5%);
+  --text-color-secondary: hsl(0, 0%, 30%);
+  --text-links: hsl(240, 100%, 50%);
+  --border-color: hsl(0, 0%, 30%);
+  --gradient-color: linear-gradient(0deg, var(--primary-bg-color) 95%, var(--tertiary-bg-color));
+  --gradient-hover: linear-gradient(0deg, var(--primary-bg-color), var(--tertiary-bg-color));
+  --highlight: hsl(0, 0%, 100%);
+  --border-card: solid 1px var(--primary-bg-color);
+  --shadow: 0px 2px 2px hsl(0, 0%, 0%, 0.7), 0px 4px 4px hsl(0, 0%, 0%, 0.15);
+  --primary-bg-color: hsl(0, 0%, 100%);
+  --secondary-bg-color: hsl(0, 0%, 95%);
+  --tertiary-bg-color: hsl(0, 0%, 90%);
+  --font-family: 'Montserrat', sans-serif;
+  --switch-admin: hsl(0, 100%, 60%);
+  --admin-button: hsl(0, 100%, 50%);
+}
+
+body.dark-mode {
+  --text-color: hsl(0, 0%, 95%);
+  --text-color-secondary: hsl(0, 0%, 70%);
+  --border-color: hsl(0, 0%, 30%);
+  --highlight: hsl(0, 0%, 60%);
+  --border-card: solid 1px var(--border-color);
+  --primary-bg-color: hsl(0, 0%, 0%);
+  --secondary-bg-color: hsl(0, 0%, 5%);
+  --tertiary-bg-color: hsl(0, 0%, 10%);
+}
+
+* {
+  font-family: var(--font-family);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  background-color: var(--secondary-bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.login-container {
+  background-color: var(--primary-bg-color);
+  border: var(--border-card);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 550px;
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: .5rem;
+  color: var(--text-color);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-top: 3rem;
+}
+
+.admin-login {
+  display: none;
+}
+
+.student-login .switcher {
+  margin: 1rem;
+  padding: .45rem;
+  background-color: #333;
+  display: flex;
+  flex-direction: row;
+  border-radius: .8rem;
+}
+
+.admin-login .switcher {
+  margin: 1rem;
+  padding: .45rem;
+  background-color: var(--switch-admin);
+  display: flex;
+  flex-direction: row;
+  border-radius: .8rem;
+}
+
+/* Password Input Container */
+.password-input-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-container input[type="password"],
+.password-input-container input[type="text"] {
+  width: 100%;
+  padding-right: 3rem;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  color: var(--text-color-secondary);
+  transition: color 0.3s ease;
+}
+
+.password-toggle:hover {
+  color: var(--text-color);
+}
+
+.password-toggle:focus {
+  outline: none;
+  color: var(--text-color);
+}
+
+.admin-login .btn{
+  width: 100%;
+  border-radius: .4rem;
+  padding: .5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none; 
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+
+.admin-login .student-btn{
+  background-color: transparent;
+  color: white;
+}
+
+.student-login .btn{
+  width: 100%;
+  border-radius: .4rem;
+  padding: .5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none; 
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.student-login .admin-btn{
+  background-color: transparent;
+  color: white;
+}
+
+img {
+  width: 3.5rem;
+  margin: .2rem;
+}
+
+p {
+  margin-bottom: 1.5rem;
+  color: var(--text-color-secondary);
+  font-size: .9rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  margin: 1rem;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+form .input-group{
+  display: flex;
+  flex-direction: column;
+  text-align: left !important;
+  gap: .3rem;
+  width: 100%;
+
+}
+
+label {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+input {
+  padding: .5rem;
+  border: solid 1px var(--border-color);
+  border-radius: .2rem;
+  font-size: 1rem;
+  color: var(--text-color);
+  background-color: var(--primary-bg-color);
+}
+
+.student-login .btn-login {
+  background-color: var(--primary-color);
+  color: var(--highlight);
+  border: none;
+  padding: .7rem;
+  border-radius: .4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-width: 60%;
+  max-width: 50%;
+}
+
+.admin-login .btn-login {
+  background-color: var(--admin-button);
+  color: var(--highlight);
+  border: none;
+  padding: .7rem;
+  border-radius: .4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-width: 60%;
+  max-width: 50%;
+}
+
+a {
+  color: var(--text-links);
+  text-decoration: none;
+}
+
+.back-home {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.back-home i {
+    margin-right: 8px;
+    font-size: 20px;
+}
+
+.home-link {
+   display: flex;
+   align-items: center;
+   margin: 1rem;
+   gap: .5rem;
+   text-decoration: none;
+}

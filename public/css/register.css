@@ -1,0 +1,835 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+  --primary-color: #222;
+  --secondary-color: #eee;
+  --text-color: hsl(0, 0%, 5%);
+  --text-color-secondary: hsl(0, 0%, 30%);
+  --text-links: hsl(240, 100%, 60%);
+  --border-color: hsl(0, 0%, 30%);
+  --gradient-color: linear-gradient(0deg, var(--primary-bg-color) 95%, var(--tertiary-bg-color));
+  --gradient-hover: linear-gradient(0deg, var(--primary-bg-color), var(--tertiary-bg-color));
+  --highlight: hsl(0, 0%, 100%);
+  --border-card: solid 1px var(--primary-bg-color);
+  --shadow: 0px 2px 2px hsl(0, 0%, 0%, 0.7), 0px 4px 4px hsl(0, 0%, 0%, 0.15);
+  --primary-bg-color: hsl(0, 0%, 100%);
+  --secondary-bg-color: hsl(0, 0%, 95%);
+  --tertiary-bg-color: hsl(0, 0%, 90%);
+  --font-family: 'Montserrat', sans-serif;
+  --switch-admin: hsl(0, 100%, 60%);
+  --admin-button: hsl(0, 100%, 50%);
+}
+
+body.dark-mode {
+  --text-color: hsl(0, 0%, 95%);
+  --text-color-secondary: hsl(0, 0%, 70%);
+  --border-color: hsl(0, 0%, 30%);
+  --highlight: hsl(0, 0%, 60%);
+  --border-card: solid 1px var(--border-color);
+  --primary-bg-color: hsl(0, 0%, 0%);
+  --secondary-bg-color: hsl(0, 0%, 5%);
+  --tertiary-bg-color: hsl(0, 0%, 10%);
+}
+
+* {
+  font-family: var(--font-family);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--secondary-bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.register-container {
+  background-color: var(--primary-bg-color);
+  border: var(--border-card);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 500px;
+  max-height: calc(100vh - 2rem);
+  text-align: center;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+#step2 { display: none; }
+#step3 { display: none; }
+html.show-step-2 #step1 { display: none !important; }
+html.show-step-2 #step2 { display: block !important; }
+html.show-step-3 #step1 { display: none !important; }
+html.show-step-3 #step2 { display: none !important; }
+html.show-step-3 #step3 { display: block !important; }
+
+
+h2 {
+  margin-bottom: 0.25rem;
+  color: var(--text-color);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+p {
+  margin-bottom: 0.75rem;
+  color: var(--text-color-secondary);
+  font-size: 0.8rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  margin: 0.5rem;
+  gap: 0.5rem;
+  align-items: center;
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+form .input-group{
+  display: flex;
+  flex-direction: column;
+  text-align: left !important;
+  gap: 0.1rem;
+  width: 100%;
+  margin-bottom: 0.25rem;
+}
+
+.naming{
+  display: flex;
+  flex-direction: row;
+  text-align: left !important;
+  gap: 0.5rem;
+  width: 100%;
+  margin-bottom: 0.25rem;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input {
+  padding: 0.4rem;
+  border: solid 1px var(--border-color);
+  border-radius: .2rem;
+  font-size: 0.9rem;
+  color: var(--text-color);
+  background-color: var(--primary-bg-color);
+  width: 100%;
+}
+
+.btn-resend {
+  background-color: var(--text-links);
+  color: var(--highlight);
+  border: none;
+  padding: .7rem;
+  border-radius: .4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-width: 60%;
+  max-width: 50%;
+}
+
+.btn-login {
+  background-color: var(--primary-color);
+  color: var(--highlight);
+  border: none;
+  padding: .7rem;
+  border-radius: .4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-width: 60%;
+  max-width: 50%;
+}
+
+a {
+  color: var(--text-links);
+  text-decoration: none;
+}
+
+.upload-box {
+  border: 2px dashed var(--border-color);
+  padding: 1rem;
+  text-align: center;
+  border-radius: 8px;
+  background-color: var(--primary-bg-color);
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.upload-box:hover {
+  background-color: var(--tertiary-bg-color);
+}
+
+#file-name {
+  display: none;
+  color: #28a745;
+  font-weight: 500;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  background-color: #f8f9fa;
+  padding: 0.5rem;
+  border-radius: 4px;
+  border: 1px solid #28a745;
+}
+
+#file-name.show {
+  display: block;
+}
+
+input[type="file"] {
+  display: none;
+}
+
+.upload-icon {
+  font-size: 2.5rem;
+  color: var(--text-color-secondary);
+  margin-bottom: 10px;
+}
+
+.choose-btn {
+  display: inline-block;
+  background-color: var(--primary-bg-color);
+  border: 1px solid var(--border-color);
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.checkbox-group {
+  font-size: 11px;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+
+img{
+  width: 5rem;
+}
+
+.btn-controls{
+  width: 100%;
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.btn{
+  width: 100%;
+  border-radius: .4rem;
+  padding: .5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none; 
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.prev{
+  border: 1px solid var(--border-color);
+  border-radius: .5rem;
+}
+
+.next{
+  background-color: var(--primary-color);
+  color: var(--highlight);
+  border-radius: .5rem;
+}
+
+/* Success Modal Styles */
+.success-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.success-modal .modal-content {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 600px;
+    width: 90%;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.success-icon {
+    margin-bottom: 1.5rem;
+}
+
+.success-icon i {
+    font-size: 4rem;
+    color: #28a745;
+    animation: successPulse 2s ease-in-out infinite;
+}
+
+@keyframes successPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.success-modal h2 {
+    color: #28a745;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+}
+
+.success-message {
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.success-message p {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    color: #333;
+    font-size: 1rem;
+}
+
+.email-confirmation {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin: 1.5rem 0;
+    border-left: 4px solid #007bff;
+}
+
+.email-confirmation i {
+    font-size: 2rem;
+    color: #007bff;
+    margin-bottom: 1rem;
+}
+
+.email-confirmation p {
+    margin-bottom: 0.5rem;
+}
+
+.next-steps {
+    background-color: #e8f5e8;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin: 1.5rem 0;
+    border-left: 4px solid #28a745;
+}
+
+.next-steps p {
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.next-steps ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.next-steps li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #d4edda;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.next-steps li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #28a745;
+    font-weight: bold;
+}
+
+.next-steps li:last-child {
+    border-bottom: none;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+.home-link {
+   display: flex;
+   align-items: center;
+   margin: 1rem;
+   gap: .5rem;
+   text-decoration: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Password Input Container */
+.password-input-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-container input[type="password"],
+.password-input-container input[type="text"] {
+  width: 100%;
+  padding-right: 3rem;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  color: var(--text-color-secondary);
+  transition: color 0.3s ease;
+}
+
+.password-toggle:hover {
+  color: var(--text-color);
+}
+
+.password-toggle:focus {
+  outline: none;
+  color: var(--text-color);
+}
+
+/* Alert Messages */
+.alert {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+  width: 100%;
+}
+
+.alert-danger {
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  color: #721c24;
+}
+
+.alert-success {
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+  color: #155724;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.alert-success button {
+  margin-top: 1rem;
+  width: 100%;
+}
+
+.alert ul {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.alert li {
+  margin-bottom: 0.25rem;
+}
+
+/* Success Step Styling */
+.step-success {
+  background-color: var(--primary-bg-color);
+  border: var(--border-card);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 500px;
+  max-height: calc(100vh - 2rem);
+  text-align: center;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.success-content {
+  margin-top: 1rem;
+}
+
+.success-icon {
+  font-size: 4rem;
+  color: #28a745;
+  margin-bottom: 1rem;
+}
+
+.success-icon i {
+  animation: successPulse 2s ease-in-out infinite;
+}
+
+@keyframes successPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.step-success h3 {
+  color: #28a745;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.account-details {
+  text-align: left;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background-color: var(--secondary-bg-color);
+  border-radius: 6px;
+  border-left: 4px solid #28a745;
+}
+
+.account-details p {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.account-details ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.account-details li {
+  padding: 0.25rem 0;
+  color: var(--text-color-secondary);
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.account-details li:before {
+  content: "✓";
+  color: #28a745;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.btn-secondary {
+  background-color: var(--secondary-bg-color);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--tertiary-bg-color);
+  border-color: var(--text-color);
+}
+
+/* Alert styling for success messages */
+.alert {
+  padding: 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.alert-success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.alert-danger {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.alert ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.5rem 0 0 0;
+}
+
+.alert li {
+  padding: 0.25rem 0;
+}
+
+/* Step Navigation Styles */
+#step1, #step2 {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#step1.hidden, #step2.hidden {
+  display: none !important;
+}
+
+#step1.visible, #step2.visible {
+  display: block !important;
+}
+
+/* Ensure step containers can be controlled by JavaScript */
+.register-container[id^="step"] {
+  transition: all 0.3s ease;
+}
+
+/* Step 3 specific styles */
+.step-3 .success-icon {
+  font-size: 4rem;
+  color: #28a745;
+  margin: 1rem 0;
+}
+
+.step-3 .account-details {
+  background-color: rgba(248, 249, 250, 0.5);
+  border-radius: 12px;
+  padding: 2rem;
+  margin: 1.5rem 0;
+  text-align: left;
+  border: none;
+  border-left: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.step-3 .account-details > p {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.step-3 .account-details ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.step-3 .account-details li {
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  padding-left: 2.5rem;
+}
+
+.step-3 .account-details li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.step-3 .account-details li:first-child {
+  padding-top: 0;
+}
+
+.step-3 .account-details li:first-child::before {
+  top: 0.5rem;
+}
+
+.step-3 .account-details li::before {
+  content: "✓";
+  color: #28a745;
+  font-weight: bold;
+  font-size: 1.2rem;
+  background-color: rgba(40, 167, 69, 0.1);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  left: 0;
+  top: 1rem;
+  flex-shrink: 0;
+}
+
+.step-3 .account-details li .step-content {
+  flex: 1;
+}
+
+.step-3 .account-details li .step-title {
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 0.25rem;
+  font-size: 1rem;
+}
+
+.step-3 .account-details li .step-description {
+  color: var(--text-color-secondary);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Enhanced button styling for step 3 */
+.step-3 .btn-controls {
+  margin-top: 2rem;
+}
+
+.step-3 .btn-login,
+.step-3 .btn-controls .btn-login,
+.step-3 a.btn-login {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  transition: all 0.3s ease;
+}
+
+.step-3 .btn-login:hover,
+.step-3 .btn-controls .btn-login:hover,
+.step-3 a.btn-login:hover {
+  background-color: #333333 !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Additional specificity for button text */
+.step-3 .btn-controls a.btn-login {
+  color: #ffffff !important;
+  background-color: #000000 !important;
+}
+
+.step-3 .btn-controls a.btn-login:hover {
+  color: #ffffff !important;
+  background-color: #000000 !important;
+}
+
+/* Most specific selector for the login button */
+.register-container.step-3 .btn-controls a.btn-login {
+  color: #ffffff !important;
+  background-color: #000000 !important;
+}
+
+.register-container.step-3 .btn-controls a.btn-login:hover {
+  color: #ffffff !important;
+  background-color: #333333 !important;
+}
+
+.step-3 .btn {
+  background-color: var(--secondary-bg-color);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.step-3 .btn:hover {
+  background-color: var(--tertiary-bg-color);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive design for step 3 */
+@media (max-width: 768px) {
+  .step-3 .account-details {
+    padding: 1.5rem;
+    margin: 1rem 0;
+  }
+  
+  .step-3 .account-details li {
+    padding: 0.75rem 0;
+    padding-left: 2rem;
+  }
+  
+  .step-3 .account-details li:first-child::before {
+    top: 0.25rem;
+  }
+  
+  .step-3 .account-details li::before {
+    width: 20px;
+    height: 20px;
+    font-size: 1rem;
+  }
+  
+  .step-3 .account-details li .step-title {
+    font-size: 0.95rem;
+  }
+  
+  .step-3 .account-details li .step-description {
+    font-size: 0.85rem;
+  }
+}
+

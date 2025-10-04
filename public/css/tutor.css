@@ -1,0 +1,2067 @@
+/* ========================================
+   PALS TUTOR SYSTEM - MAIN STYLESHEET
+   ========================================
+   This stylesheet contains all styles for the PALS Tutor system including:
+   - Tutor dashboard and navigation
+   - Tutor registration forms
+   - Tutor scheduler interface
+   - Tutor profile and settings
+   - Responsive design for all tutor pages
+   ======================================== */
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* CSS Variables - Used across all tutor pages */
+:root {
+  --card-radius: 12px;
+  --primary-color: #222;
+  --secondary-color: #eee;
+  --text-color: hsl(0, 0%, 5%);
+  --text-color-secondary: hsl(0, 0%, 30%);
+  --text-links: hsl(240, 100%, 60%);
+  --border-color: hsl(0, 0%, 30%);
+  --gradient-color: linear-gradient(0deg, var(--primary-bg-color) 95%, var(--tertiary-bg-color));
+  --gradient-hover: linear-gradient(0deg, var(--primary-bg-color), var(--tertiary-bg-color));
+  --highlight: hsl(0, 0%, 100%);
+  --border-card: solid 1px var(--primary-bg-color);
+  --shadow: 0px 2px 2px hsl(0, 0%, 0%, 0.7), 0px 4px 4px hsl(0, 0%, 0%, 0.15);
+  --primary-bg-color: hsl(0, 0%, 100%);
+  --secondary-bg-color: hsl(0, 0%, 95%);
+  --tertiary-bg-color: hsl(0, 0%, 90%);
+  --font-family: 'Montserrat', sans-serif;
+  --switch-admin: hsl(0, 100%, 60%);
+  --admin-button: hsl(0, 100%, 50%);
+}
+
+/* Dark mode variables */
+body.dark-mode {
+  --text-color: hsl(0, 0%, 95%);
+  --text-color-secondary: hsl(0, 0%, 70%);
+  --border-color: hsl(0, 0%, 30%);
+  --highlight: hsl(0, 0%, 60%);
+  --border-card: solid 1px var(--border-color);
+  --primary-bg-color: hsl(0, 0%, 0%);
+  --secondary-bg-color: hsl(0, 0%, 5%);
+  --tertiary-bg-color: hsl(0, 0%, 10%);
+}
+
+/* ========================================
+   GLOBAL STYLES - Used on all tutor pages
+   ======================================== */
+* {
+  font-family: var(--font-family);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #f6f7f9;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--secondary-bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ========================================
+   TYPOGRAPHY - Used across all tutor pages
+   ======================================== */
+h1 {
+  color: var(--text-color);
+  font-size: clamp(1.25rem, 4vw, 2rem);
+  font-weight: 600;
+}
+
+h2 {
+  color: var(--text-color);
+  font-size: clamp(0.85rem, 2vw, 1.25rem);
+  font-weight: 600;
+  margin-top: 3rem;
+}
+
+h3 {
+  font-size: clamp(0.85rem, 2vw, 1.25rem);
+}
+
+p {
+  color: var(--text-color-secondary);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ========================================
+   TUTOR REGISTRATION PAGES - Standalone Layout
+   Used in: tutor/register, tutor/registration forms
+   ======================================== 
+   */
+.tutor-standalone-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  position: relative;
+}
+
+.tutor-standalone-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 99, 132, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(54, 162, 235, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.tutor-header {
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(233, 236, 239, 0.5);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 10;
+}
+
+/* Enhanced Header Styling */
+.tutor-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.brand-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--text-color);
+  line-height: 1;
+}
+
+.brand-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-color-secondary);
+  font-weight: 500;
+}
+
+.registration-step {
+  background: rgba(17, 17, 17, 0.1);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+/* Enhanced Page Header */
+.page-header {
+  margin-bottom: 3rem;
+  text-align: center;
+  border-bottom: none;
+}
+
+.header-content {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.header-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #111 0%, #333 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-color-secondary);
+  margin-bottom: 2rem;
+  font-weight: 400;
+}
+
+.progress-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.progress-bar {
+  width: 200px;
+  height: 6px;
+  background: rgba(233, 236, 239, 0.5);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #111 0%, #333 100%);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-color-secondary);
+}
+
+/* Form Introduction */
+.form-intro {
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.form-description {
+  font-size: 1rem;
+  color: var(--text-color-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Simple Header */
+.tutor-simple-header {
+  background: transparent;
+  border-bottom: 1px solid #e9ecef;
+  box-shadow: none;
+  position: relative;
+  z-index: 10;
+}
+
+/* Simple Registration Form */
+.tutor-registration-simple {
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  background: white;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.tutor-registration-simple .card-body {
+  padding: 3rem !important;
+}
+
+.tutor-registration-simple h2 {
+  color: #333;
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.tutor-registration-simple h3 {
+  color: #333;
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.tutor-registration-simple .text-muted {
+  color: #666 !important;
+  font-size: 0.95rem;
+}
+
+/* Subject Categories */
+.subject-category {
+  margin-bottom: 2rem;
+}
+
+.subject-category-title {
+  font-weight: 600;
+  color: #333;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.subject-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  max-height: 200px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.subject-options .form-check {
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.subject-options .form-check:hover:not(:has(.form-check-input:checked)) {
+  background-color: #f8f9fa;
+}
+
+.subject-options .form-check-input {
+  margin-top: 0.25rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 2px solid #6c757d;
+  border-radius: 4px;
+  background-color: white !important;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  margin-left: 0.5rem;
+}
+
+.subject-options .form-check-input:checked {
+  background-color: #007bff !important;
+  border-color: #007bff !important;
+}
+
+.subject-options .form-check-input:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.subject-options .form-check-input:focus {
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  border-color: #007bff;
+  outline: none;
+}
+
+/* Ensure checkbox is visible on selected background */
+.subject-options .form-check:has(.form-check-input:checked) .form-check-input {
+  background-color: #007bff !important;
+  border-color: #007bff !important;
+}
+
+.subject-options .form-check-label {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.3;
+  margin: 0;
+  cursor: pointer;
+  flex: 1;
+}
+
+.subject-options .form-check-input:checked ~ .form-check-label {
+  color: #fff;
+  font-weight: 500;
+}
+
+/* Selected subject background */
+.subject-options .form-check:has(.form-check-input:checked) {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.subject-options .form-check:has(.form-check-input:checked):hover {
+  background: linear-gradient(135deg, #0056b3 0%, #004085 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
+}
+
+/* Animation for selection */
+.subject-options .form-check-input:checked {
+  animation: checkboxPulse 0.3s ease-out;
+}
+
+@keyframes checkboxPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Next Button */
+.tutor-registration-simple .btn {
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  border-radius: 25px;
+  font-size: 1rem;
+  min-width: 120px;
+}
+
+.tutor-registration-simple .btn-dark {
+  background: #333;
+  border-color: #333;
+}
+
+.tutor-registration-simple .btn-dark:hover {
+  background: #222;
+  border-color: #222;
+}
+
+.tutor-registration-simple .btn:disabled {
+  background: #ccc;
+  border-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Enhanced form help styling */
+.form-help {
+  margin-top: 12px;
+  padding: 16px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.form-help .help-content {
+  color: #495057;
+  line-height: 1.4;
+}
+
+.form-help kbd {
+  background: #111;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 2px;
+}
+
+.tutor-main {
+  flex: 1;
+  padding: 1rem 0;
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.tutor-footer {
+  background: transparent;
+  backdrop-filter: none;
+  border-top: 1px solid #e9ecef;
+  margin-top: auto;
+  position: relative;
+  z-index: 10;
+}
+
+/* ========================================
+   TUTOR DASHBOARD LAYOUT - Main Dashboard
+   Used in: tutor/dashboard, tutor/scheduler, tutor/profile
+   ======================================== */
+.dashboard-wrapper {
+  height: 100vh !important;
+  overflow: hidden !important;
+  transform: translateZ(0) !important;
+  display: flex;
+  flex-direction: row;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  margin-left: 270px;
+  height: 100vh;
+  background: var(--secondary-bg-color);
+}
+
+/* Topbar */
+.topbar {
+  background: transparent;
+  border-bottom: 1px solid #e9ecef;
+  padding: 1rem;
+  flex-shrink: 0;
+  z-index: 999;
+}
+
+/* Page Header */
+.page-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e9ecef;
+  text-align: left;
+  flex-shrink: 0;
+}
+
+.page-header h4 {
+  color: #111;
+  font-weight: 700;
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+  width: 270px !important;
+  max-width: 250px !important;
+  min-width: 250px !important;
+  padding: 4rem 2rem !important;
+  border-right: 1px solid var(--primary-color) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100vh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  position: fixed !important;
+  left: 0 !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  background: var(--primary-bg-color) !important;
+}
+
+.sidebar .nav-link:not(.active) {
+  color: #111 !important;
+}
+
+.sidebar .nav-link:not(.active) i,
+.sidebar .nav-link:not(.active) .bi {
+  color: #111 !important;
+}
+
+.sidebar .nav-link:not(.active) span {
+  color: #111 !important;
+}
+
+.sidebar .text-uppercase.text-muted {
+  color: #111 !important;
+}
+
+.sidebar .nav-link.active {
+  background: #111 !important;
+  color: #fff !important;
+}
+
+.sidebar .nav-link.active i,
+.sidebar .nav-link.active .bi,
+.sidebar .nav-link.active span {
+  color: #fff !important;
+}
+
+/* Profile Dropdown */
+.topbar .dropdown {
+  position: relative !important;
+}
+
+.topbar .dropdown .dropdown-menu {
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  border-radius: 8px !important;
+  padding: 5px 16px !important;
+  padding-right: 30px !important;
+  background: white !important;
+  min-width: 250px !important;
+  z-index: 1050 !important;
+  position: absolute !important;
+  display: none !important;
+  margin-top: 5px !important;
+  top: 100% !important;
+  max-width: calc(100vw - 40px) !important;
+  word-wrap: break-word !important;
+}
+
+.topbar .dropdown .dropdown-menu.show {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.topbar .dropdown .dropdown-header {
+  color: #212529 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  padding: 8px 16px !important;
+  margin-bottom: 4px !important;
+}
+
+.topbar .dropdown .dropdown-item {
+  padding: 8px 0px !important;
+  color: #495057 !important;
+  transition: all 0.2s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  border-radius: 6px !important;
+  margin: 0 8px !important;
+  width: 100% !important;
+}
+
+.topbar .dropdown .dropdown-item:hover {
+  background-color: #f8f9fa !important;
+  color: #212529 !important;
+}
+
+.topbar .dropdown .dropdown-item.user-profile {
+  background-color: #f8f9fa !important;
+  color: #212529 !important;
+  font-weight: 500 !important;
+  border-radius: 6px !important;
+  margin: 0 8px !important;
+}
+
+.topbar .dropdown .dropdown-item i {
+  color: #000 !important;
+}
+
+.topbar .dropdown .dropdown-divider {
+  margin: 8px 0 !important;
+  border-color: #e9ecef !important;
+}
+
+.topbar .dropdown .avatar {
+  transition: all 0.2s ease !important;
+  flex-shrink: 0 !important;
+}
+
+.topbar .dropdown .avatar:hover {
+  transform: scale(1.05) !important;
+  background-color: #e9ecef !important;
+  cursor: pointer !important;
+}
+
+.topbar .dropdown .dropdown-toggle:hover {
+  background-color: #e9ecef !important;
+  transform: scale(1.05) !important;
+}
+
+.topbar .dropdown .avatar.small {
+  width: 32px !important;
+  height: 32px !important;
+  font-size: 14px !important;
+}
+
+/* Fixed Footer */
+.footer-fixed {
+  position: fixed;
+  bottom: 0;
+  left: 270px;
+  right: 0;
+  background: transparent;
+  border-top: 1px solid #e9ecef;
+  z-index: 1000;
+  padding: 1rem 0;
+}
+
+/* Card styling */
+.card {
+  border: 2px solid #e9ecef;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  background: rgb(255, 255, 255) !important;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  border-color: #e9ecef !important;
+  transform: none !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Form styling */
+.form-label {
+  font-weight: 500 !important;
+  color: #495057 !important;
+  margin-bottom: 0.5rem !important;
+  font-size: 0.875rem !important;
+}
+
+.form-control {
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  transition: border-color 0.2s ease-in-out;
+  padding: 12px 16px;
+}
+
+.form-control:focus {
+  border-color: #111;
+  box-shadow: 0 0 0 0.2rem rgba(17, 17, 17, 0.25);
+  outline: none;
+}
+
+.form-control:hover {
+  border-color: #adb5bd !important;
+}
+
+.main {
+  padding: 16px;
+  padding-bottom: 120px;
+}
+
+/* Topbar */
+.topbar {
+  background: transparent;
+  border-bottom: 1px solid #e9ecef;
+  padding: 1rem;
+  flex-shrink: 0;
+  z-index: 999;
+}
+
+/* Page Header */
+.page-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e9ecef;
+  text-align: left;
+  flex-shrink: 0;
+}
+
+.page-header h4 {
+  color: #111;
+  font-weight: 700;
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+  width: 270px !important;
+  max-width: 250px !important;
+  min-width: 250px !important;
+  padding: 4rem 2rem !important;
+  border-right: 1px solid var(--primary-color) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100vh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  position: fixed !important;
+  left: 0 !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  background: var(--primary-bg-color) !important;
+}
+
+.sidebar .nav-link:not(.active) {
+  color: #111 !important;
+}
+
+.sidebar .nav-link:not(.active) i,
+.sidebar .nav-link:not(.active) .bi {
+  color: #111 !important;
+}
+
+.sidebar .nav-link:not(.active) span {
+  color: #111 !important;
+}
+
+.sidebar .text-uppercase.text-muted {
+  color: #111 !important;
+}
+
+.sidebar .nav-link.active {
+  background: #111 !important;
+  color: #fff !important;
+}
+
+.sidebar .nav-link.active i,
+.sidebar .nav-link.active .bi,
+.sidebar .nav-link.active span {
+  color: #fff !important;
+}
+
+/* Profile Dropdown */
+.topbar .dropdown {
+  position: relative !important;
+}
+
+.topbar .dropdown .dropdown-menu {
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  border-radius: 8px !important;
+  padding: 5px 16px !important;
+  padding-right: 30px !important;
+  background: white !important;
+  min-width: 250px !important;
+  z-index: 1050 !important;
+  position: absolute !important;
+  display: none !important;
+  margin-top: 5px !important;
+  top: 100% !important;
+  max-width: calc(100vw - 40px) !important;
+  word-wrap: break-word !important;
+}
+
+.topbar .dropdown .dropdown-menu.show {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.topbar .dropdown .dropdown-header {
+  color: #212529 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  padding: 8px 16px !important;
+  margin-bottom: 4px !important;
+}
+
+.topbar .dropdown .dropdown-item {
+  padding: 8px 0px !important;
+  color: #495057 !important;
+  transition: all 0.2s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  border-radius: 6px !important;
+  margin: 0 8px !important;
+  width: 100% !important;
+}
+
+.topbar .dropdown .dropdown-item:hover {
+  background-color: #f8f9fa !important;
+  color: #212529 !important;
+}
+
+.topbar .dropdown .dropdown-item.user-profile {
+  background-color: #f8f9fa !important;
+  color: #212529 !important;
+  font-weight: 500 !important;
+  border-radius: 6px !important;
+  margin: 0 8px !important;
+}
+
+.topbar .dropdown .dropdown-item i {
+  color: #000 !important;
+}
+
+.topbar .dropdown .dropdown-divider {
+  margin: 8px 0 !important;
+  border-color: #e9ecef !important;
+}
+
+.topbar .dropdown .avatar {
+  transition: all 0.2s ease !important;
+  flex-shrink: 0 !important;
+}
+
+.topbar .dropdown .avatar:hover {
+  transform: scale(1.05) !important;
+  background-color: #e9ecef !important;
+  cursor: pointer !important;
+}
+
+.topbar .dropdown .dropdown-toggle:hover {
+  background-color: #e9ecef !important;
+  transform: scale(1.05) !important;
+}
+
+.topbar .dropdown .avatar.small {
+  width: 32px !important;
+  height: 32px !important;
+  font-size: 14px !important;
+}
+
+/* Fixed Footer */
+.footer-fixed {
+  position: fixed;
+  bottom: 0;
+  left: 270px;
+  right: 0;
+  background: transparent;
+  border-top: 1px solid #e9ecef;
+  z-index: 1000;
+  padding: 1rem 0;
+}
+
+/* Card styling */
+.card {
+  border: 2px solid #e9ecef;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  background: rgb(255, 255, 255) !important;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  border-color: #e9ecef !important;
+  transform: none !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Form styling */
+.form-label {
+  font-weight: 500 !important;
+  color: #495057 !important;
+  margin-bottom: 0.5rem !important;
+  font-size: 0.875rem !important;
+}
+
+.form-control {
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  transition: border-color 0.2s ease-in-out;
+  padding: 12px 16px;
+}
+
+.form-control:focus {
+  border-color: #111;
+  box-shadow: 0 0 0 0.2rem rgba(17, 17, 17, 0.25);
+  outline: none;
+}
+
+.form-control:hover {
+  border-color: #adb5bd !important;
+}
+
+.form-select {
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  transition: border-color 0.2s ease-in-out;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m1 6 7 7 7-7'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px 12px;
+  padding-right: 40px;
+}
+
+.form-select:focus {
+  border-color: #111;
+  box-shadow: 0 0 0 0.2rem rgba(17, 17, 17, 0.25);
+  outline: none;
+}
+
+.form-select option {
+  padding: 10px 12px;
+  margin: 2px 0;
+}
+
+.form-select optgroup {
+  font-weight: 700;
+  color: #212529;
+  background-color: #e9ecef;
+  padding: 12px 16px;
+  border-bottom: 2px solid #111;
+  border-left: 4px solid #111;
+  margin: 8px 0 4px 0;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.form-select optgroup option {
+  font-weight: 400;
+  color: #212529;
+  padding: 8px 12px 8px 32px;
+  background-color: #ffffff;
+  border-left: 3px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.form-select optgroup option:hover {
+  background-color: #e9ecef;
+  border-left-color: #111;
+}
+
+/* Unit and subtopic styling */
+.form-select option.unit-header {
+  font-weight: 700;
+  color: #212529;
+  background-color: #e9ecef;
+  border-left: 4px solid #111;
+  padding: 12px 16px 12px 20px;
+  margin: 8px 0 4px 0;
+  border-radius: 6px;
+  border-bottom: 2px solid #111;
+  font-size: 16px;
+  cursor: default;
+}
+
+.form-select option.subtopic-option {
+  font-weight: 400;
+  color: #6c757d;
+  background-color: #ffffff;
+  border-left: 3px solid #dee2e6;
+  padding: 8px 12px 8px 40px;
+  margin: 1px 0;
+  font-size: 14px;
+}
+
+.form-select option.subtopic-option:hover {
+  background-color: #f8f9fa;
+  border-left-color: #111;
+  color: #212529;
+}
+
+/* Disabled time slot styling */
+.form-select option:disabled {
+  color: #6c757d !important;
+  background-color: #f8f9fa !important;
+  font-style: italic;
+  cursor: not-allowed;
+}
+
+/* Enhanced time slot styling */
+.scheduler-container .form-select option:not(:disabled) {
+  color: #212529;
+  background-color: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.scheduler-container .form-select option:not(:disabled):hover {
+  background-color: #e9ecef;
+  color: #111;
+}
+
+/* Time slot summary styling */
+#selectedSlotsList .badge {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+}
+
+/* Error message styling */
+#timeError {
+  border-left: 4px solid #ffc107;
+  background-color: #fff3cd;
+  border-color: #ffecb5;
+}
+
+#timeError .btn-close {
+  font-size: 0.75rem;
+}
+
+/* Time validation feedback */
+.scheduler-container .form-select.is-invalid {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.scheduler-container .form-select.is-valid {
+  border-color: #198754;
+  box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+}
+
+/* ========================================
+   BUTTON COMPONENTS - Action Buttons
+   Used in: All tutor pages for user interactions
+   ======================================== 
+*/
+.btn {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  transition: all 0.2s ease !important;
+  font-size: 0.875rem !important;
+  padding: 0.5rem 1rem !important;
+}
+
+.btn:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.btn:active {
+  transform: translateY(0) !important;
+}
+
+.btn-primary {
+  background-color: #111;
+  border-color: #111;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #000;
+  border-color: #000;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  border-color: #6c757d;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268;
+  border-color: #5a6268;
+  transform: translateY(-1px);
+}
+
+/* ========================================
+   TUTOR REGISTRATION FORM - Multi-step Registration
+   Used in: tutor/register, tutor/registration process
+   ======================================== 
+*/
+
+.tutor-registration-form {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  width: 100%;
+  max-height: calc(100vh - 200px);
+  margin: 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.tutor-registration-form::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Standalone page specific styling */
+.tutor-standalone-wrapper .tutor-registration-form {
+  margin: 0 auto;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.1),
+    0 8px 16px rgba(0, 0, 0, 0.06),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.tutor-standalone-wrapper .page-header {
+  text-align: center;
+  border: none;
+  padding-bottom: 0;
+  margin-bottom: 1.5rem;
+}
+
+.tutor-standalone-wrapper .page-header h4 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #111;
+  margin-bottom: 0.5rem;
+}
+
+.tutor-registration-form .form-label {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+}
+
+.tutor-registration-form .form-select {
+  min-height: 100px;
+  padding: 12px;
+  font-size: 14px;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+
+.tutor-registration-form .form-select:focus {
+  border-color: #111;
+  box-shadow: 0 0 0 0.2rem rgba(17, 17, 17, 0.1);
+}
+
+/* Enhanced Multiple select styling */
+.tutor-registration-form .form-select[multiple] {
+  min-height: 250px;
+  background-image: none;
+  padding: 16px;
+  font-family: var(--font-family);
+  line-height: 1.4;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  background: #fafbfc;
+}
+
+.tutor-registration-form .form-select[multiple]:focus {
+  border-color: #111;
+  box-shadow: 0 0 0 0.2rem rgba(17, 17, 17, 0.1);
+  background: white;
+}
+
+.tutor-registration-form .form-select[multiple] optgroup {
+  font-weight: 600;
+  color: #111;
+  margin-top: 12px;
+  margin-bottom: 8px;
+}
+
+.tutor-registration-form .form-select[multiple] option {
+  padding: 10px 16px;
+  border-radius: 6px;
+  margin: 1px 0;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.tutor-registration-form .form-select[multiple] option.unit-header {
+  font-weight: 600;
+  color: #666;
+  background: #f1f3f5 !important;
+  font-size: 13px;
+  padding: 8px 16px;
+  margin: 4px 0 2px 0;
+  border-radius: 4px;
+}
+
+.tutor-registration-form .form-select[multiple] option.subtopic-option {
+  color: #555;
+  padding-left: 24px;
+  font-size: 13px;
+}
+
+.tutor-registration-form .form-select[multiple] option:checked {
+  background: linear-gradient(135deg, #111 0%, #333 100%) !important;
+  color: white !important;
+  font-weight: 500;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.tutor-registration-form .form-select[multiple] option:hover:not(:checked) {
+  background: #e9ecef !important;
+  color: #111 !important;
+}
+
+.tutor-registration-form .form-select[multiple] option:checked:hover {
+  background: linear-gradient(135deg, #000 0%, #222 100%) !important;
+  color: white !important;
+}
+
+.tutor-registration-form .form-control {
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.tutor-registration-form .form-control:focus {
+  border-color: #111;
+  box-shadow: 0 0 0 0.2rem rgba(17, 17, 17, 0.1);
+}
+
+.tutor-registration-form .form-check {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 1rem;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.tutor-registration-form .form-check:hover {
+  border-color: #e9ecef;
+  background: #f1f3f5;
+}
+
+.tutor-registration-form .form-check-input:checked ~ .form-check-label {
+  color: #111;
+  font-weight: 600;
+}
+
+.tutor-registration-form .form-check-input:checked {
+  background-color: #111;
+  border-color: #111;
+}
+
+.tutor-registration-form .btn {
+  padding: 12px 32px;
+  font-weight: 600;
+  border-radius: 25px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.tutor-registration-form .btn-primary {
+  background: #111;
+  border-color: #111;
+}
+
+.tutor-registration-form .btn-primary:hover {
+  background: #000;
+  border-color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.tutor-registration-form .btn-outline-secondary {
+  border-color: #6c757d;
+  color: #6c757d;
+}
+
+.tutor-registration-form .btn-outline-secondary:hover {
+  background: #6c757d;
+  border-color: #6c757d;
+  transform: translateY(-2px);
+}
+
+.tutor-registration-form h2 {
+  color: #333;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.tutor-registration-form .text-muted {
+  color: #6c757d !important;
+  font-size: 16px;
+}
+
+/* ========================================
+   UTILITY CLASSES - Helper Classes
+   Used in: All tutor pages for common styling
+   ======================================== */
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.d-flex {
+  display: flex;
+}
+
+.align-items-center {
+  align-items: center;
+}
+
+.justify-content-center {
+  justify-content: center;
+}
+
+.justify-content-between {
+  justify-content: space-between;
+}
+
+.gap-2 {
+  gap: 0.5rem;
+}
+
+.gap-3 {
+  gap: 1rem;
+}
+
+.mb-0 {
+  margin-bottom: 0;
+}
+
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+
+.mb-3 {
+  margin-bottom: 1rem;
+}
+
+.mb-4 {
+  margin-bottom: 1.5rem;
+}
+
+.mt-0 {
+  margin-top: 0;
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}
+
+.mt-3 {
+  margin-top: 1rem;
+}
+
+.mt-4 {
+  margin-top: 1.5rem;
+}
+
+.p-0 {
+  padding: 0;
+}
+
+.p-2 {
+  padding: 0.5rem;
+}
+
+.p-3 {
+  padding: 1rem;
+}
+
+.p-4 {
+  padding: 1.5rem;
+}
+
+/* Border radius utilities */
+.rounded {
+  border-radius: 0.375rem !important;
+}
+
+.rounded-3 {
+  border-radius: 0.5rem !important;
+}
+
+.rounded-pill {
+  border-radius: 999px !important;
+}
+
+.rounded-circle {
+  border-radius: 50% !important;
+}
+
+/* Border utilities */
+.border {
+  border: 1px solid #dee2e6 !important;
+}
+
+.border-end {
+  border-right: 1px solid #dee2e6 !important;
+}
+
+.border-bottom {
+  border-bottom: 1px solid #dee2e6 !important;
+}
+
+.border-top {
+  border-top: 1px solid #dee2e6 !important;
+}
+
+/* Avatar styling */
+.avatar {
+  width: 36px;
+  height: 36px;
+  transition: all 0.2s ease !important;
+  overflow: hidden;
+}
+
+.avatar:hover {
+  transform: scale(1.05) !important;
+}
+
+/* Profile picture styling - TUTOR SPECIFIC */
+.topbar .dropdown .avatar {
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.topbar .dropdown .avatar img,
+.topbar .dropdown .avatar .profile-photo {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 50% !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  outline: none !important;
+  background-color: transparent !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+}
+
+/* Specific profile photo styling for perfect circular fit */
+.profile-photo {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 50% !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  outline: none !important;
+  background-color: transparent !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+}
+
+/* Ensure avatar container maintains circular shape */
+.avatar.rounded-circle {
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+
+/* Handle different image orientations */
+.avatar img[src] {
+  min-width: 100% !important;
+  min-height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+/* Dropdown menu avatar styling */
+.dropdown-menu .avatar {
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.dropdown-menu .avatar img,
+.dropdown-menu .avatar .profile-photo {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 50% !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  outline: none !important;
+  background-color: transparent !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+}
+
+/* ULTRA SPECIFIC - Override all possible conflicting styles */
+.topbar .dropdown .avatar img.profile-photo,
+.topbar .dropdown .avatar .profile-photo,
+.dropdown-menu .avatar img.profile-photo,
+.dropdown-menu .avatar .profile-photo {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 50% !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  outline: none !important;
+  background-color: transparent !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 1 !important;
+}
+
+/* Focus indicators for keyboard navigation */
+.btn:focus,
+.form-control:focus,
+.form-select:focus {
+  outline: none;
+  box-shadow: 0 0 0 0.2rem rgba(17, 17, 17, 0.25);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --border-color: #000;
+    --text-color: #000;
+    --text-color-secondary: #333;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ========================================
+   SCHEDULER SPECIFIC LAYOUT FIXES
+   Used in: tutor/scheduler for optimal layout
+   ======================================== */
+
+/* Remove all card hover effects */
+.card:hover,
+.scheduler-container .card:hover,
+.tutor-registration-form .card:hover {
+  border-color: #e9ecef !important;
+  transform: none !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+  background: rgb(255, 255, 255) !important;
+}
+
+/* Scheduler container improvements */
+.scheduler-container {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--secondary-bg-color);
+}
+
+/* Calendar table responsive improvements */
+.scheduler-container .table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scheduler-container .table {
+  margin-bottom: 0;
+  min-width: 280px;
+}
+
+.scheduler-container .table td {
+  padding: 0.25rem;
+  vertical-align: middle;
+}
+
+.scheduler-container .table td button {
+  min-height: 32px;
+  font-size: 0.875rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.scheduler-container .table td button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Time slots section improvements */
+.scheduler-container .form-select {
+  font-size: 0.875rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.scheduler-container .form-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+/* Summary card improvements */
+.scheduler-container .card:last-child {
+  margin-bottom: 2rem;
+}
+
+.scheduler-container .card-body {
+  padding: 1.25rem;
+}
+
+/* Ensure proper spacing between form sections */
+.scheduler-container .row.g-3 {
+  margin-bottom: 1.5rem;
+}
+
+.scheduler-container .row.g-3:last-child {
+  margin-bottom: 0;
+}
+
+/* Scheduler form improvements */
+.scheduler-container form {
+  margin-bottom: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.scheduler-container .card {
+  margin-bottom: 2rem;
+  flex-shrink: 0;
+}
+
+.scheduler-container .card:last-child {
+  margin-bottom: 0;
+}
+
+.scheduler-container .card:hover {
+  border-color: #e9ecef !important;
+  transform: none !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+.scheduler-container .row.g-3 {
+  margin-bottom: 1.5rem;
+}
+
+.scheduler-container .row.g-3:last-child {
+  margin-bottom: 0;
+}
+
+/* Specific spacing for scheduler cards */
+.scheduler-container .row.g-3 + .row.g-3 {
+  margin-top: 2rem;
+}
+
+/* Better visual separation */
+.scheduler-container .border.rounded-3 {
+  background-color: #f8f9fa;
+  border-color: #e9ecef !important;
+}
+
+/* Improved button spacing */
+.scheduler-container .btn {
+  margin-top: 0.5rem;
+}
+
+/* Calendar navigation improvements */
+.scheduler-container .d-flex.justify-content-between.align-items-center.mb-2 {
+  margin-bottom: 1rem !important;
+}
+
+.scheduler-container .fw-semibold {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Additional spacing for scheduler sections */
+.scheduler-container .col-12 {
+  margin-bottom: 2rem;
+}
+
+.scheduler-container .col-12:last-child {
+  margin-bottom: 0;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN - Mobile & Tablet
+   Used in: All tutor pages for mobile optimization
+   ======================================== */
+@media (max-width: 991.98px) {
+  .sidebar {
+    display: none !important;
+  }
+  
+  .main {
+    margin-left: 0 !important;
+    height: 100vh;
+  }
+  
+  .topbar {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+    padding: 8px 4px;
+    background: transparent !important;
+  }
+  
+  .footer-fixed {
+    left: 0 !important;
+  }
+  
+  .scheduler-container {
+    padding: 1rem;
+    justify-content: flex-start;
+  }
+  
+  /* Scheduler tablet improvements */
+  .scheduler-container .col-lg-6 {
+    margin-bottom: 1.5rem;
+  }
+  
+  .scheduler-container .table td button {
+    min-height: 30px;
+    font-size: 0.85rem;
+  }
+  
+  .scheduler-container .form-select {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .main {
+    height: 100vh;
+  }
+  
+  .card-body {
+    padding: 1rem;
+  }
+  
+  .btn {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+  
+  .tutor-registration-form {
+    padding: 1.5rem 1rem;
+    margin: 0.5rem;
+    border-radius: 16px;
+    max-height: calc(100vh - 140px);
+  }
+  
+  .tutor-standalone-wrapper .page-header h4 {
+    font-size: 1.75rem;
+  }
+  
+  .tutor-standalone-wrapper .page-header {
+    margin-bottom: 1rem;
+  }
+  
+  .tutor-main {
+    padding: 0.5rem 0;
+  }
+  
+  .tutor-standalone-wrapper::before {
+    background: 
+      radial-gradient(circle at 30% 70%, rgba(120, 119, 198, 0.04) 0%, transparent 40%),
+      radial-gradient(circle at 70% 30%, rgba(255, 99, 132, 0.04) 0%, transparent 40%);
+  }
+  
+  .scheduler-container {
+    padding: 0.5rem;
+    justify-content: flex-start;
+  }
+  
+  /* Scheduler mobile improvements */
+  .scheduler-container .row.g-3 {
+    margin-bottom: 1.5rem;
+  }
+  
+  .scheduler-container .col-12 {
+    margin-bottom: 1.5rem;
+  }
+  
+  .scheduler-container .col-lg-6 {
+    margin-bottom: 1rem;
+  }
+  
+  .scheduler-container .table td button {
+    min-height: 28px;
+    font-size: 0.8rem;
+    padding: 0.25rem 0.5rem;
+  }
+  
+  .scheduler-container .form-select {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.6rem;
+  }
+  
+  .scheduler-container .card-body {
+    padding: 1rem;
+  }
+  
+  .scheduler-container .d-flex.flex-wrap.gap-4 {
+    flex-direction: column;
+    gap: 1rem !important;
+  }
+  
+  .scheduler-container .d-flex.flex-wrap.gap-4 > div {
+    text-align: center;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .container {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  
+  .form-select,
+  .form-control {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  .tutor-registration-form {
+    padding: 1.5rem 1rem;
+  }
+  
+  /* Enhanced header mobile styles */
+  .header-content {
+    padding: 2rem 1.5rem;
+    margin: 0 1rem;
+  }
+  
+  .header-title {
+    font-size: 2rem;
+  }
+  
+  .header-subtitle {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .progress-bar {
+    width: 150px;
+  }
+  
+  .brand-name {
+    font-size: 1.25rem;
+  }
+  
+  .brand-subtitle {
+    font-size: 0.75rem;
+  }
+  
+  .registration-step {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+  
+  .page-header {
+    margin-bottom: 2rem;
+  }
+  
+  /* Simple form mobile adjustments */
+  .tutor-registration-simple .card-body {
+    padding: 2rem 1.5rem !important;
+  }
+  
+  .tutor-registration-simple h2 {
+    font-size: 1.25rem;
+  }
+  
+  .tutor-registration-simple h3 {
+    font-size: 1.1rem;
+  }
+  
+  .subject-options {
+    max-height: 150px;
+  }
+  
+  /* Simple header mobile adjustments */
+  .tutor-simple-header .btn-outline-secondary {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.5rem;
+  }
+  
+  /* Scheduler extra small screen improvements */
+  .scheduler-container .table td button {
+    min-height: 24px;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.4rem;
+  }
+  
+  .scheduler-container .table th {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.1rem;
+  }
+  
+  .scheduler-container .form-select {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.5rem;
+  }
+  
+  .scheduler-container .form-label {
+    font-size: 0.75rem;
+  }
+  
+  .scheduler-container .card-body {
+    padding: 0.75rem;
+  }
+  
+  .scheduler-container .btn {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+  }
+  
+  .scheduler-container .text-muted.small {
+    font-size: 0.7rem;
+  }
+  
+  .scheduler-container .fw-semibold {
+    font-size: 0.8rem;
+  }
+}
+
+/* ========================================
+   MOBILE NAVIGATION - Offcanvas Sidebar
+   Used in: All tutor pages for mobile navigation
+   ======================================== */
+.offcanvas {
+  width: 280px !important;
+  background: white !important;
+}
+
+.offcanvas-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+  padding: 1rem 1.5rem !important;
+}
+
+.offcanvas-body {
+  padding: 0 !important;
+}
+
+/* Topbar alignment fixes */
+.topbar .d-flex.align-items-center {
+  height: 100%;
+}
+
+.topbar .btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.topbar .dropdown {
+  display: flex !important;
+  align-items: center !important;
+  height: 100% !important;
+}
+
+.topbar .avatar {
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Ensure py-4 class has vertical scrolling */
+.py-4 {
+  overflow-y: auto !important;
+}

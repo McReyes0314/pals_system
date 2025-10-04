@@ -1,0 +1,389 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+  --primary-color: #222;
+  --secondary-color: #eee;
+  --text-color: hsl(0, 0%, 5%);
+  --text-color-secondary: hsl(0, 0%, 30%);
+  --text-links: hsl(240, 100%, 60%);
+  --border-color: hsl(0, 0%, 30%);
+  --gradient-color: linear-gradient(0deg, var(--primary-bg-color) 95%, var(--tertiary-bg-color));
+  --gradient-hover: linear-gradient(0deg, var(--primary-bg-color), var(--tertiary-bg-color));
+  --highlight: hsl(0, 0%, 100%);
+  --border-card: solid 1px var(--primary-bg-color);
+  --shadow: 0px 2px 2px hsl(0, 0%, 0%, 0.7), 0px 4px 4px hsl(0, 0%, 0%, 0.15);
+  --primary-bg-color: hsl(0, 0%, 100%);
+  --secondary-bg-color: hsl(0, 0%, 95%);
+  --tertiary-bg-color: hsl(0, 0%, 90%);
+  --font-family: 'Montserrat', sans-serif;
+  --switch-admin: hsl(0, 100%, 60%);
+  --admin-button: hsl(0, 100%, 50%);
+}
+
+body.dark-mode {
+  --text-color: hsl(0, 0%, 95%);
+  --text-color-secondary: hsl(0, 0%, 70%);
+  --border-color: hsl(0, 0%, 30%);
+  --highlight: hsl(0, 0%, 60%);
+  --border-card: solid 1px var(--border-color);
+  --primary-bg-color: hsl(0, 0%, 0%);
+  --secondary-bg-color: hsl(0, 0%, 5%);
+  --tertiary-bg-color: hsl(0, 0%, 10%);
+}
+
+* {
+  font-family: var(--font-family);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  background-color: var(--secondary-bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.forgot-container {
+  background-color: var(--primary-bg-color);
+  border: var(--border-card);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 550px;
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: .5rem;
+  color: var(--text-color);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-top: 3rem;
+}
+
+p {
+  margin-bottom: 1.5rem;
+  color: var(--text-color-secondary);
+  font-size: .9rem;
+}
+
+i{
+    font-size: 1.25rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  margin: 1rem;
+  gap: .75rem;
+  align-items: center;
+}
+
+form .input-group{
+  display: flex;
+}
+
+/* Password Input Container */
+.password-input-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-container input[type="password"],
+.password-input-container input[type="text"] {
+  width: 100%;
+  padding-right: 3rem;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  color: var(--text-color-secondary);
+  transition: color 0.3s ease;
+}
+
+.password-toggle:hover {
+  color: var(--text-color);
+}
+
+.password-toggle:focus {
+  outline: none;
+  color: var(--text-color);
+}
+
+.input-group {
+  flex-direction: column;
+  text-align: left !important;
+  gap: .2rem;
+  width: 100%;
+  margin: 1rem;
+}
+
+label {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+input {
+  padding: .5rem;
+  border: solid 1px var(--border-color);
+  border-radius: .2rem;
+  font-size: 1rem;
+  color: var(--text-color);
+  background-color: var(--primary-bg-color);
+  width: 100%;
+}
+
+.btn-resend {
+  background-color: var(--text-links);
+  color: var(--highlight);
+  border: none;
+  padding: .7rem;
+  border-radius: .4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-width: 60%;
+  max-width: 50%;
+}
+
+.btn-resend:disabled {
+  background-color: #ccc;
+  color: #666;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn-login {
+  background-color: #222 !important;
+  color: white !important;
+  border: none !important;
+  padding: .7rem;
+  border-radius: .4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-width: 60%;
+  max-width: 50%;
+  margin: 2rem;
+}
+
+.btn-login:hover {
+  background-color: #333 !important;
+  color: white !important;
+}
+
+.btn-login:focus {
+  background-color: #222 !important;
+  color: white !important;
+  box-shadow: 0 0 0 0.2rem rgba(34, 34, 34, 0.25) !important;
+}
+
+.btn-login:active {
+  background-color: #111 !important;
+  color: white !important;
+}
+
+a {
+  color: var(--text-links);
+  text-decoration: none;
+}
+
+img{
+  width: 5rem;
+}
+
+/* Step display is controlled by JavaScript */
+.step1,
+.step2,
+.step3 {
+  display: none;
+}
+
+.success-message {
+    color: #4dce69;
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    background: #e8f5e8;
+    border-radius: 6px;
+    border: 1px solid #4dce69;
+    font-size: 0.9rem;
+}
+
+.forgot-container {
+    transition: all 0.3s ease;
+}
+
+.btn-controls{
+  width: 100%;
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.btn{
+  width: 100%;
+  border-radius: .4rem;
+  padding: .5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none; 
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.prev{
+  border: 1px solid var(--border-color);
+  border-radius: .5rem;
+}
+
+.next{
+  background-color: var(--primary-color);
+  color: var(--highlight);
+  border-radius: .5rem;
+}
+
+.success-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.success-modal .modal-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+    animation: fadeIn 0.3s ease;
+}
+
+.success-modal .checkmark {
+    font-size: 3rem;
+    color: green;
+    margin: 1rem 0;
+}
+
+.success-modal h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+}
+
+.success-modal h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.success-modal p {
+    font-size: 0.9rem;
+    color: #444;
+    margin-bottom: 1.5rem;
+}
+
+.success-modal .go-dashboard {
+    background: black;
+    color: white;
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.success-modal .go-dashboard:hover {
+    background: #333;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.input-error {
+    color: #dc3545 !important;
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+.input-error:not(:empty) {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+/* Server-side error styling */
+.input-error.server-error {
+    display: block;
+    margin-bottom: 8px;
+    margin-top: 0;
+}
+
+/* Style for input fields with errors */
+.input-group input.error {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+/* Style for input fields with success */
+.input-group input.success {
+    border-color: #28a745 !important;
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+
+/* Style for input fields with validation states */
+.input-group input.validating {
+    border-color: #ffc107 !important;
+    box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
+}
+
+/* Default input state - no special styling */
+.input-group input:not(.error):not(.success):not(.validating) {
+    border-color: var(--border-color) !important;
+    box-shadow: none !important;
+}
+
+/* Ensure password input containers also follow the same rules */
+.password-input-container input:not(.error):not(.success):not(.validating) {
+    border-color: var(--border-color) !important;
+    box-shadow: none !important;
+}
